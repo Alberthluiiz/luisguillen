@@ -1,0 +1,22 @@
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  list-style: none;
+}
+
+.tag-list__item {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: rgba(47, 123, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: #c3d6ff;
+}
+
+.tag-list--sm .tag-list__item {
+  padding: 0.2rem 0.55rem;
+  font-size: 0.7rem;
+}

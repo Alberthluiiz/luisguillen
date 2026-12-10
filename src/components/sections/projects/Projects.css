@@ -1,0 +1,380 @@
+/* =========================================================
+   PROYECTOS
+   ========================================================= */
+.projects__grid {
+  display: grid;
+  gap: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+/* ---------- Tarjeta ---------- */
+.project-card {
+  --mx: 50%;
+  --my: 0%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(170deg, rgba(16, 34, 68, 0.75), rgba(8, 19, 39, 0.65));
+  box-shadow: var(--shadow-card);
+  isolation: isolate;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    opacity var(--dur-slow) var(--ease-out);
+}
+
+/* Borde con degradado que aparece al interactuar */
+.project-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 1px;
+  border-radius: inherit;
+  background: var(--gradient-border);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+/* Luz que sigue al cursor (solo con mouse) */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(420px circle at var(--mx) var(--my), rgba(92, 200, 255, 0.1), transparent 45%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out);
+}
+
+.project-card:focus-within::before {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 30px 60px -28px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(92, 200, 255, 0.08);
+  }
+
+  .project-card:hover::before,
+  .project-card:hover::after {
+    opacity: 1;
+  }
+
+  .project-card:hover .project-cover,
+  .project-card:hover .project-card__media img {
+    transform: scale(1.04);
+  }
+}
+
+.project-card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+.project-card__media img,
+.project-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.project-card__number {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+  padding: 0.2rem 0.6rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-pill);
+  background: rgba(5, 11, 23, 0.7);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--brand-orange);
+}
+
+.project-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1rem;
+  padding: clamp(1.35rem, 3vw, 1.9rem);
+}
+
+.project-card__kind {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--bright);
+}
+
+.project-card__title {
+  font-size: clamp(1.4rem, 1.2rem + 0.8vw, 1.75rem);
+}
+
+.project-card__summary {
+  color: var(--text-muted);
+}
+
+.project-card__features {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  font-size: var(--fs-sm);
+}
+
+.project-card__features li {
+  display: flex;
+  gap: 0.6rem;
+  line-height: 1.5;
+}
+
+.project-card__check {
+  flex-shrink: 0;
+  margin-top: 0.18rem;
+  color: var(--bright);
+}
+
+.project-card__footer {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.project-card__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.project-card__note {
+  font-size: var(--fs-xs);
+  color: var(--text-dim);
+}
+
+/* ---------- Colores de las ilustraciones ---------- */
+.pc-panel {
+  fill: rgba(16, 34, 68, 0.9);
+  stroke: rgba(125, 165, 255, 0.22);
+}
+
+.pc-soft {
+  fill: rgba(125, 165, 255, 0.16);
+}
+
+.pc-accent {
+  fill: #2f7bff;
+}
+
+.pc-orange {
+  fill: #ff7a1a;
+}
+
+.pc-line {
+  fill: rgba(168, 179, 199, 0.35);
+}
+
+.pc-line-strong {
+  fill: rgba(230, 232, 236, 0.75);
+}
+
+.pc-bubble {
+  fill: #5cc8ff;
+}
+
+.pc-on-bubble {
+  fill: rgba(5, 11, 23, 0.55);
+}
+
+.pc-ring-track {
+  fill: none;
+  stroke: rgba(125, 165, 255, 0.16);
+  stroke-width: 10;
+}
+
+.pc-ring {
+  fill: none;
+  stroke: #5cc8ff;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+
+.pc-ring-goal {
+  stroke: #ff7a1a;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.pc-ring-text {
+  fill: #e6e8ec;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pc-chip-text {
+  fill: #e6e8ec;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+}
+
+.pc-cell {
+  fill: rgba(47, 123, 255, 0.35);
+}
+
+.pc-cell-open {
+  fill: rgba(16, 34, 68, 0.95);
+  stroke: rgba(125, 165, 255, 0.18);
+  stroke-width: 0.5;
+}
+
+.pc-cell-text {
+  fill: #5cc8ff;
+  font-family: var(--font-mono);
+  font-size: 7px;
+  font-weight: 700;
+}
+
+.pc-flag {
+  fill: #ff7a1a;
+  stroke: #ff7a1a;
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+/* ---------- Laboratorio de interfaces ---------- */
+.lab {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-lg);
+  background: rgba(8, 19, 39, 0.45);
+}
+
+.lab__header {
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.lab__title {
+  font-size: var(--fs-lg);
+}
+
+.lab__description {
+  color: var(--text-muted);
+  font-size: var(--fs-sm);
+}
+
+.lab__list {
+  display: grid;
+  gap: 0.9rem;
+  list-style: none;
+}
+
+.lab__item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  transition:
+    border-color var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.lab__item > div {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.lab__item-title {
+  font-size: var(--fs-md);
+}
+
+.lab__item-text {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+}
+
+/* El enlace cubre toda la tarjeta para que sea fácil de tocar */
+.lab__item-link {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  color: var(--bright);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out);
+}
+
+.lab__item-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.lab__item:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-3px);
+}
+
+.lab__item:hover .lab__item-link,
+.lab__item-link:focus-visible {
+  background: var(--electric-strong);
+  color: #fff;
+}
+
+.projects__more {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 2rem;
+  color: var(--text-muted);
+}
+
+@media (min-width: 900px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .lab__list {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 599px) {
+  .projects__more .btn {
+    width: 100%;
+  }
+}

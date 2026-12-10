@@ -1,0 +1,13 @@
+{
+  "name": "Luis Guillén · Desarrollador de Software",
+  "short_name": "Luis Guillén",
+  "lang": "es",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050b17",
+  "theme_color": "#050b17",
+  "icons": [
+    { "src": "/favicon/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/favicon/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

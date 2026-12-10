@@ -1,0 +1,66 @@
+/* =========================================================
+   TOKENS DE DISEÑO
+   Cambia colores, tipografías y medidas solo aquí.
+   ========================================================= */
+:root {
+  /* --- Marca (tomados de los logos originales) --- */
+  --brand-orange: #ff7a1a;
+  --brand-gray: #e6e8ec;
+  --brand-navy: #0b1a33;
+  --brand-navy-2: #16294d;
+
+  /* --- Fondos --- */
+  --bg: #050b17;
+  --bg-soft: #081327;
+  --surface: rgba(13, 28, 56, 0.55);
+  --surface-strong: rgba(16, 34, 68, 0.8);
+  --line: rgba(125, 165, 255, 0.14);
+  --line-strong: rgba(125, 165, 255, 0.3);
+
+  /* --- Texto --- */
+  --text: #e6e8ec;
+  --text-muted: #a8b3c7;
+  --text-dim: #8592ab;
+
+  /* --- Acentos tecnológicos --- */
+  --electric: #2f7bff;
+  --electric-strong: #2563eb;
+  --electric-hover: #1d55d6;
+  --bright: #5cc8ff;
+  --accent-soft: rgba(47, 123, 255, 0.14);
+  --gradient-accent: linear-gradient(110deg, #5cc8ff 0%, #2f7bff 50%, #8b9dff 100%);
+  --gradient-border: linear-gradient(140deg, rgba(92, 200, 255, 0.55), rgba(47, 123, 255, 0.1) 40%, rgba(255, 122, 26, 0.35));
+
+  /* --- Tipografía --- */
+  --font-display: 'Space Grotesk Variable', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Inter Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  --fs-xs: 0.8125rem;
+  --fs-sm: 0.9375rem;
+  --fs-base: 1rem;
+  --fs-md: 1.125rem;
+  --fs-lg: clamp(1.2rem, 1.05rem + 0.6vw, 1.45rem);
+  --fs-xl: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  --fs-hero: clamp(2.75rem, 1.2rem + 7vw, 6rem);
+
+  /* --- Espaciado y forma --- */
+  --container: 1180px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 9vw, 7rem);
+  --header-h: 72px;
+  --radius-sm: 10px;
+  --radius: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  /* --- Movimiento --- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur: 280ms;
+  --dur-slow: 700ms;
+
+  /* --- Profundidad --- */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --shadow-glow: 0 10px 40px -10px rgba(47, 123, 255, 0.55);
+}

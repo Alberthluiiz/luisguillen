@@ -1,89 +1,77 @@
 <!doctype html>
 <html lang="es">
   <head>
-    <!-- ========== 1. METADATOS ========== -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Luis Guillen</title>
-    <!-- TODO: mejora el title con tu rol (ej. "Luis Guillen | ...") -->
-    <!-- TODO: agrega la meta description con una frase sobre ti -->
-    <!-- TODO: agrega el favicon (img/favicon/) -->
-
-    <!-- ========== 2. TIPOGRAFÍA (Google Fonts) ========== -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
-      rel="stylesheet"
+    <title>Luis Guillén | Desarrollador de Software · AlberthLuiiz</title>
+    <meta
+      name="description"
+      content="Portafolio de Luis Guillén (AlberthLuiiz), Tecnólogo Superior en Desarrollo de Software en Quito, Ecuador. Proyectos web con React y JavaScript, y aplicaciones en Java."
     />
+    <meta name="author" content="Luis Guillén" />
+    <meta name="theme-color" content="#050b17" />
+    <link rel="canonical" href="https://guillenluis-landingpage.netlify.app/" />
 
-    <!-- ========== 3. ESTILOS ========== -->
-    <!-- normalize.css primero: iguala los estilos por defecto de todos los navegadores -->
-    <link href="css/normalize.css" rel="stylesheet" />
-    <!-- Mis estilos al final, para que ganen en la cascada -->
-    <link href="css/style.css" rel="stylesheet" />
+    <!-- Favicon (archivos originales de la marca) -->
+    <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph: vista previa al compartir el enlace -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_EC" />
+    <meta property="og:site_name" content="Luis Guillén · AlberthLuiiz" />
+    <meta property="og:title" content="Luis Guillén | Desarrollador de Software" />
+    <meta
+      property="og:description"
+      content="Proyectos, habilidades y contacto de Luis Guillén (AlberthLuiiz), desarrollador de software en Quito, Ecuador."
+    />
+    <meta property="og:url" content="https://guillenluis-landingpage.netlify.app/" />
+    <meta property="og:image" content="https://guillenluis-landingpage.netlify.app/images/og-image.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo de Luis Guillén, desarrollador de software" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Luis Guillén",
+        "alternateName": "AlberthLuiiz",
+        "jobTitle": "Desarrollador de Software",
+        "url": "https://guillenluis-landingpage.netlify.app/",
+        "sameAs": ["https://github.com/Alberthluiiz"],
+        "address": { "@type": "PostalAddress", "addressLocality": "Quito", "addressCountry": "EC" }
+      }
+    </script>
   </head>
 
   <body>
-    <!-- ==================== ENCABEZADO ==================== -->
-    <header class="header">
-      <nav class="header__nav">
-        <!-- Logo: una sola imagen SVG que ya incluye símbolo + nombre -->
-        <a href="#inicio" class="header__marca">
-          <img
-            src="img/luis-guillen/luis-guillen-horizontal-oscuro.svg"
-            alt="Luis Guillen, inicio"
-            class="header__logo"
-          />
-        </a>
+    <noscript>
+      <p style="padding: 1rem; font-family: sans-serif; color: #e6e8ec; background: #050b17">
+        Este portafolio necesita JavaScript. Puedes escribirme a
+        <a href="mailto:luisguillen290301@gmail.com" style="color: #7cc4ff">luisguillen290301@gmail.com</a>
+        o ver mis proyectos en
+        <a href="https://github.com/Alberthluiiz" style="color: #7cc4ff">github.com/Alberthluiiz</a>.
+      </p>
+    </noscript>
 
-        <!-- Menú: cada enlace apunta al id de su sección -->
-        <ul class="header__menu">
-          <li class="header__item">
-            <a href="#inicio" class="header__link">Inicio</a>
-          </li>
-          <li class="header__item">
-            <a href="#sobre-mi" class="header__link">Sobre mí</a>
-          </li>
-          <li class="header__item">
-            <a href="#proyectos" class="header__link">Proyectos</a>
-          </li>
-          <li class="header__item">
-            <a href="#documentacion" class="header__link">Documentación</a>
-          </li>
-          <li class="header__item">
-            <a href="#blog" class="header__link">Blog</a>
-          </li>
-          <li class="header__item">
-            <a href="#contacto" class="header__link">Contacto</a>
-          </li>
-        </ul>
+    <div id="root"></div>
 
-        <!-- Acciones: modo claro/oscuro y CV -->
-        <div class="header__acciones">
-          <button
-            id="cambiarColorFondo"
-            class="boton-tema"
-            type="button"
-            aria-label="Cambiar entre modo claro y oscuro"
-          >
-            Cambiar color de fondo
-          </button>
-          <!-- TODO: sube tu cv.pdf a la raíz del proyecto -->
-          <a
-            href="cv.pdf"
-            download="cv-luis-guillen.pdf"
-            class="boton boton--naranja"
-            >Descargar CV</a
-          >
-        </div>
-      </nav>
-    </header>
+    <!--
+      Formulario oculto para Netlify Forms: Netlify lee este HTML al desplegar
+      y registra el formulario "contacto". El formulario visible está en React
+      (src/components/sections/Contact.jsx) y envía los mismos campos.
+    -->
+    <form name="contacto" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="text" name="nombre" autocomplete="off" />
+      <input type="email" name="email" autocomplete="off" />
+      <textarea name="mensaje" autocomplete="off"></textarea>
+      <input type="text" name="bot-field" autocomplete="off" />
+    </form>
 
-    <!-- TODO: crea aquí una <section> con id para cada enlace del menú
-         (inicio, sobre-mi, proyectos, documentacion, blog, contacto) -->
-
-    <!-- ========== SCRIPTS ========== -->
-    <!-- Aquí irá tu js/main.js cuando empecemos JavaScript -->
+    <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

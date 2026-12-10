@@ -1,0 +1,240 @@
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 50;
+  height: var(--header-h);
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.header--solid {
+  background: rgba(5, 11, 23, 0.78);
+  border-bottom-color: var(--line);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.header__inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+/* ---------- Marca: isotipo + nombre (piezas oficiales del logo) ---------- */
+.header__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.25rem;
+  border-radius: var(--radius-sm);
+}
+
+.header__symbol {
+  width: 36px;
+  height: 36px;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.header__wordmark {
+  width: auto;
+  height: 20px;
+}
+
+@media (hover: hover) {
+  .header__brand:hover .header__symbol {
+    transform: rotate(90deg);
+  }
+}
+
+/* ---------- Botón hamburguesa (móvil y tablet) ---------- */
+.header__toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.header__toggle-bar {
+  position: absolute;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.header__toggle-bar:first-child {
+  transform: translateY(-4px);
+}
+
+.header__toggle-bar:last-child {
+  transform: translateY(4px);
+}
+
+.header--open .header__toggle-bar:first-child {
+  transform: rotate(45deg);
+}
+
+.header--open .header__toggle-bar:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ---------- Menú móvil: panel a pantalla completa ---------- */
+.header__nav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - var(--header-h));
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  overflow-y: auto;
+  background: rgba(5, 11, 23, 0.98);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out),
+    visibility 0s linear var(--dur);
+}
+
+.header--open .header__nav {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition:
+    opacity var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.header__list {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+}
+
+.header__link {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 0.25rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 5vw, 1.8rem);
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color var(--dur) var(--ease-out);
+}
+
+.header__link-index {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--brand-orange);
+}
+
+.header__link:hover,
+.header__link.is-active {
+  color: var(--text);
+}
+
+.header__cta {
+  align-self: flex-start;
+}
+
+/* Entrada escalonada de los enlaces al abrir el menú */
+.header--open .header__list li {
+  animation: menu-item-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: calc(var(--i) * 45ms);
+}
+
+@keyframes menu-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+/* ---------- Escritorio ---------- */
+@media (min-width: 1024px) {
+  .header__toggle {
+    display: none;
+  }
+
+  .header__nav {
+    position: static;
+    height: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 0;
+    overflow: visible;
+    background: none;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  .header__list {
+    flex-direction: row;
+    gap: 0.15rem;
+  }
+
+  .header__list li {
+    animation: none !important;
+  }
+
+  .header__link {
+    position: relative;
+    padding: 0.55rem 0.85rem;
+    border: 0;
+    font-family: var(--font-body);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+  }
+
+  .header__link-index {
+    display: none;
+  }
+
+  .header__link::after {
+    content: '';
+    position: absolute;
+    left: 0.85rem;
+    right: 0.85rem;
+    bottom: 0.2rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gradient-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--dur) var(--ease-out);
+  }
+
+  .header__link:hover::after,
+  .header__link.is-active::after {
+    transform: scaleX(1);
+  }
+
+  .header__cta {
+    align-self: auto;
+  }
+}
+
+@media (max-width: 359px) {
+  .header__wordmark {
+    height: 16px;
+  }
+}

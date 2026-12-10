@@ -1,0 +1,109 @@
+.timeline {
+  position: relative;
+  display: grid;
+  gap: 1.5rem;
+  max-width: 860px;
+  list-style: none;
+}
+
+/* Línea vertical que conecta los hitos */
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 21px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--bright), rgba(47, 123, 255, 0.35) 60%, transparent);
+}
+
+.timeline__item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+}
+
+.timeline__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  background: var(--bg-soft);
+  color: var(--bright);
+  box-shadow: 0 0 0 6px var(--bg), 0 0 24px -4px rgba(92, 200, 255, 0.5);
+}
+
+.timeline__card {
+  display: grid;
+  gap: 0.45rem;
+  padding: clamp(1.2rem, 3vw, 1.6rem);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.timeline__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.timeline__type {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.timeline__status {
+  padding: 0.2rem 0.65rem;
+  border: 1px solid rgba(92, 200, 255, 0.35);
+  border-radius: var(--radius-pill);
+  background: rgba(92, 200, 255, 0.1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bright);
+}
+
+.timeline__status.is-current {
+  border-color: rgba(255, 122, 26, 0.45);
+  background: rgba(255, 122, 26, 0.1);
+  color: #ffa05c;
+}
+
+.timeline__title {
+  font-size: var(--fs-lg);
+}
+
+.timeline__institution {
+  font-weight: 600;
+}
+
+.timeline__period {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--brand-orange);
+}
+
+.timeline__description {
+  color: var(--text-muted);
+}
+
+.timeline__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: var(--bright);
+}
