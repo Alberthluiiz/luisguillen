@@ -9,16 +9,16 @@
       content="Portafolio de Luis Guillén (AlberthLuiiz), Tecnólogo Superior en Desarrollo de Software en Quito, Ecuador. Proyectos web con React y JavaScript, y aplicaciones en Java."
     />
     <meta name="author" content="Luis Guillén" />
-    <meta name="theme-color" content="#050b17" />
+    <meta name="theme-color" content="#f7f9fc" />
     <meta name="color-scheme" content="dark light" />
-    <!-- Tema claro/oscuro antes de pintar (sin parpadeo): elección guardada o, si no hay, la del sistema -->
+    <!-- Tema antes de pintar (sin parpadeo): claro por defecto; oscuro solo si el visitante lo eligió -->
     <script>
       (function () {
         var t = null;
         try { t = localStorage.getItem('tema'); } catch (e) {}
-        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        if (t !== 'dark') t = 'light';
         document.documentElement.dataset.theme = t;
-        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fc');
+        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#050b17');
       })();
     </script>
     <link rel="canonical" href="https://luisguillen.netlify.app/" />
