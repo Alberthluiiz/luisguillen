@@ -13,3 +13,6 @@ dist/
 .DS_Store
 Thumbs.db
 *.log
+
+# Datos personales: el CV no se sube al repositorio
+public/images/cv-luis-guillen.pdf
