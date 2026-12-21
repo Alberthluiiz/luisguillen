@@ -31,6 +31,9 @@ export const NAV_LINKS = [
  * Perfiles profesionales. Para agregar uno nuevo (por ejemplo LinkedIn),
  * descomenta el molde de abajo y cambia la URL.
  */
+/** Web del estudio de Luis (sitio aparte). */
+export const STUDIO_URL = 'https://lg-digital-studio.netlify.app/';
+
 export const SOCIAL_LINKS = [
   {
     id: 'github',
@@ -47,6 +50,14 @@ export const SOCIAL_LINKS = [
     href: `mailto:${SITE.email}`,
     icon: 'mail',
     external: false,
+  },
+  {
+    id: 'studio',
+    label: 'LG Digital Studio',
+    handle: 'lg-digital-studio.netlify.app',
+    href: STUDIO_URL,
+    icon: 'globe',
+    external: true,
   },
   // {
   //   id: 'linkedin',

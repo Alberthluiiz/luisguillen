@@ -1,4 +1,4 @@
-import { SITE } from '../../data/site.js';
+import { SITE, STUDIO_URL } from '../../data/site.js';
 import Icon from '../ui/Icon.jsx';
 import SectionHeading from '../ui/SectionHeading.jsx';
 import './About.css';
@@ -60,6 +60,15 @@ export default function About() {
               Mi objetivo es crecer como desarrollador dentro de un equipo donde pueda aportar, aprender de personas
               con más experiencia y participar en productos que tengan un impacto real.
             </p>
+            <p>
+              Además llevo <strong>LG Digital Studio</strong>, donde creo menús digitales, catálogos y páginas web
+              para negocios de Quito.
+            </p>
+            <a className="about__studio-link" href={STUDIO_URL} target="_blank" rel="noopener noreferrer">
+              Visitar LG Digital Studio
+              <Icon name="arrow-up-right" size={16} />
+              <span className="visually-hidden"> (se abre en una pestaña nueva)</span>
+            </a>
 
             <dl className="about__facts">
               {FACTS.map((fact) => (
