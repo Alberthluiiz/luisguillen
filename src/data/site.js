@@ -8,7 +8,7 @@ export const SITE = {
   role: 'Desarrollador de Software',
   location: 'Quito, Ecuador',
   email: 'luisguillen290301@gmail.com',
-  url: 'https://guillenluis-landingpage.netlify.app',
+  url: 'https://luisguillen.netlify.app',
   /**
    * Ruta de tu CV dentro de /public. El botón "Descargar CV" solo aparece
    * si el archivo existe, así que nunca queda un enlace roto.

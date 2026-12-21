@@ -3,7 +3,7 @@
 Portafolio profesional de **Luis Guillén** (**AlberthLuiiz**), Tecnólogo Superior en Desarrollo de Software.
 
 Hecho con **React 19 + Vite**, CSS propio con variables y sin librerías de interfaz.
-Publicado en Netlify: https://guillenluis-landingpage.netlify.app/
+Publicado en Netlify: https://luisguillen.netlify.app/
 
 ## Cómo arrancarlo
 
