@@ -78,7 +78,7 @@
 .timeline__status.is-current {
   border-color: rgba(255, 122, 26, 0.45);
   background: rgba(255, 122, 26, 0.1);
-  color: #ffa05c;
+  color: var(--orange-text);
 }
 
 .timeline__title {
@@ -92,7 +92,7 @@
 .timeline__period {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  color: var(--brand-orange);
+  color: var(--orange-ink);
 }
 
 .timeline__description {

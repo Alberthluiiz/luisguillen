@@ -28,7 +28,7 @@
   padding: 0.45rem 0.95rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-pill);
-  background: rgba(8, 19, 39, 0.6);
+  background: var(--glass);
   font-size: var(--fs-xs);
   color: var(--text-muted);
 }
@@ -36,7 +36,7 @@
 .hero__eyebrow-brand {
   font-family: var(--font-mono);
   font-weight: 600;
-  color: var(--brand-orange);
+  color: var(--orange-ink);
 }
 
 .hero__eyebrow-sep {
@@ -166,7 +166,7 @@
   width: min(240px, 58%);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: rgba(8, 19, 39, 0.82);
+  background: var(--glass-strong);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: var(--shadow-card);
@@ -211,7 +211,7 @@
 }
 
 .tk-key {
-  color: #8b9dff;
+  color: var(--violet-text);
 }
 
 .tk-var {
@@ -223,7 +223,7 @@
 }
 
 .tk-bool {
-  color: var(--brand-orange);
+  color: var(--orange-ink);
 }
 
 /* Indicador para bajar */

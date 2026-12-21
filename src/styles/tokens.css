@@ -64,3 +64,76 @@
   --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 24px 48px -24px rgba(0, 0, 0, 0.7);
   --shadow-glow: 0 10px 40px -10px rgba(47, 123, 255, 0.55);
 }
+
+/* =========================================================
+   TEMAS: oscuro (por defecto) y claro
+   El tema va en <html data-theme="…"> (script de index.html + botón del encabezado).
+   Contrastes del tema claro sobre --bg: texto ≈ 18:1, muted ≈ 10:1, dim ≈ 7:1, acentos ≥ 4.5:1.
+   ========================================================= */
+:root {
+  color-scheme: dark;
+  --header-bg: rgba(5, 11, 23, 0.78);
+  --header-menu-bg: #050b17;
+  --tint: rgba(255, 255, 255, 0.03);
+  --footer-bg: linear-gradient(180deg, rgba(8, 19, 39, 0) 0%, rgba(8, 19, 39, 0.85) 100%);
+  --fx-grid: rgba(125, 165, 255, 0.07);
+  --fx-glow-opacity: 1;
+  --panel-grad: linear-gradient(165deg, rgba(16, 34, 68, 0.75), rgba(8, 19, 39, 0.55));
+  --panel-grad-strong: linear-gradient(165deg, rgba(16, 34, 68, 0.85), rgba(8, 19, 39, 0.75));
+  --icon-grad: linear-gradient(145deg, rgba(47, 123, 255, 0.25), rgba(8, 19, 39, 0.6));
+  --field-bg: rgba(5, 11, 23, 0.65);
+  --glass: rgba(8, 19, 39, 0.6);
+  --glass-strong: rgba(8, 19, 39, 0.82);
+  --danger: #ff8a8a;
+  --danger-text: #ffb1b1;
+  --info-text: #bfe9ff;
+  --violet-text: #8b9dff;
+  --chip-text: #c3d6ff;
+  --orange-text: #ffa05c;
+  --orange-ink: var(--brand-orange); /* naranja para textos */
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f7f9fc;
+  --bg-soft: #eef2f8;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: #ffffff;
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(37, 99, 235, 0.35);
+  --text: #0b1020;
+  --text-muted: #334155;
+  --text-dim: #475569;
+  --electric: #2563eb;
+  --bright: #0369a1;
+  --accent-soft: rgba(37, 99, 235, 0.1);
+  --gradient-accent: linear-gradient(110deg, #0369a1 0%, #2563eb 55%, #c2410c 100%);
+  --gradient-border: linear-gradient(140deg, rgba(37, 99, 235, 0.35), rgba(37, 99, 235, 0.08) 40%, rgba(255, 122, 26, 0.35));
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 18px 40px -24px rgba(15, 23, 42, 0.28);
+  --shadow-glow: 0 10px 30px -12px rgba(37, 99, 235, 0.45);
+  --header-bg: rgba(247, 249, 252, 0.85);
+  --header-menu-bg: #f7f9fc;
+  --tint: rgba(15, 23, 42, 0.03);
+  --footer-bg: linear-gradient(180deg, rgba(238, 242, 248, 0) 0%, #eef2f8 100%);
+  --fx-grid: rgba(37, 99, 235, 0.07);
+  --fx-glow-opacity: 0.45;
+  --panel-grad: linear-gradient(160deg, #ffffff, #f4f7fb);
+  --panel-grad-strong: linear-gradient(165deg, #ffffff, #f1f5fb);
+  --icon-grad: linear-gradient(145deg, rgba(37, 99, 235, 0.14), rgba(255, 122, 26, 0.1));
+  --field-bg: #ffffff;
+  --glass: rgba(255, 255, 255, 0.75);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --danger: #dc2626;
+  --danger-text: #b91c1c;
+  --info-text: #075985;
+  --violet-text: #4f46e5;
+  --chip-text: #1e40af;
+  --orange-text: #c2410c;
+  --orange-ink: #c2410c; /* el naranja de marca no llega a 4.5:1 sobre blanco */
+}
+
+/* Logos con versión para fondo oscuro y para fondo claro */
+[data-theme='light'] .logo-dark-bg,
+:root:not([data-theme='light']) .logo-light-bg {
+  display: none;
+}

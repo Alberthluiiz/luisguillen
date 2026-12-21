@@ -120,7 +120,7 @@
   padding: clamp(1.4rem, 4vw, 2.25rem);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-lg);
-  background: linear-gradient(165deg, rgba(16, 34, 68, 0.85), rgba(8, 19, 39, 0.75));
+  background: var(--panel-grad-strong);
   box-shadow: var(--shadow-card), 0 0 80px -30px rgba(47, 123, 255, 0.45);
 }
 
@@ -156,7 +156,7 @@
   padding: 0.8rem 1rem;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
-  background: rgba(5, 11, 23, 0.65);
+  background: var(--field-bg);
   font-size: var(--fs-base);
   transition:
     border-color var(--dur) var(--ease-out),
@@ -181,7 +181,7 @@
 }
 
 .form__field [aria-invalid='true'] {
-  border-color: #ff8a8a;
+  border-color: var(--danger);
 }
 
 .form__error {
@@ -189,7 +189,7 @@
   align-items: center;
   gap: 0.4rem;
   font-size: var(--fs-xs);
-  color: #ffb1b1;
+  color: var(--danger-text);
 }
 
 .form__actions {
@@ -215,13 +215,13 @@
 .form__feedback--success {
   border: 1px solid rgba(92, 200, 255, 0.4);
   background: rgba(92, 200, 255, 0.1);
-  color: #bfe9ff;
+  color: var(--info-text);
 }
 
 .form__feedback--error {
   border: 1px solid rgba(255, 138, 138, 0.4);
   background: rgba(255, 138, 138, 0.08);
-  color: #ffd0d0;
+  color: var(--danger-text);
 }
 
 .form__feedback a {

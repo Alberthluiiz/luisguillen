@@ -1,9 +1,14 @@
+import { useId } from 'react';
+
 /**
- * Isotipo original de Luis Guillén, con la misma geometría y colores
- * que public/logos/simbolo/simbolo-oscuro.svg. Va en línea para poder
- * animarlo con CSS sin descargar otro archivo.
+ * Símbolo de la marca v2 (opción A, 2026-12-21): el isotipo original de Luis Guillén
+ * con el degradado azul–cian y los dos rombos naranjas. Misma geometría que
+ * public/logos/v2/simbolo.svg. Va en línea para poder animarlo con CSS.
  */
 export default function BrandSymbol({ className, title }) {
+  // useId evita choques de id del degradado si el símbolo aparece varias veces.
+  const gradientId = `lg-grad-${useId().replace(/:/g, '')}`;
+
   return (
     <svg
       className={className}
@@ -12,11 +17,17 @@ export default function BrandSymbol({ className, title }) {
       aria-hidden={title ? undefined : 'true'}
       aria-label={title}
     >
+      <defs>
+        <linearGradient id={gradientId} x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#2563EB" />
+          <stop offset="1" stopColor="#22D3EE" />
+        </linearGradient>
+      </defs>
       <polygon
         className="brand-symbol__body"
         points="-30,-40 30,20 50,0 30,-20 20,-10 10,-20 30,-40 70,0 30,40 -30,-20 -50,0 -30,20 -20,10 -10,20 -30,40 -70,0"
-        fill="#E6E8EC"
-        stroke="#E6E8EC"
+        fill={`url(#${gradientId})`}
+        stroke={`url(#${gradientId})`}
         strokeWidth="1.2"
         strokeLinejoin="round"
       />

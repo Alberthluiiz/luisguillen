@@ -9,7 +9,7 @@
 
 html {
   background-color: var(--bg);
-  color-scheme: dark;
+  transition: background-color var(--dur) var(--ease-out);
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--header-h) + 8px);
   -webkit-text-size-adjust: 100%;

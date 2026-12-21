@@ -2,7 +2,7 @@
   position: relative;
   padding-block: clamp(3.5rem, 8vw, 5rem) 2rem;
   border-top: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(8, 19, 39, 0) 0%, rgba(8, 19, 39, 0.85) 100%);
+  background: var(--footer-bg);
 }
 
 .footer::before {
@@ -23,7 +23,7 @@
 }
 
 .footer__brand img {
-  width: 150px;
+  width: min(230px, 100%);
   height: auto;
 }
 

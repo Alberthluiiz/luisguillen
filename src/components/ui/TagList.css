@@ -13,7 +13,7 @@
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1.4;
-  color: #c3d6ff;
+  color: var(--chip-text);
 }
 
 .tag-list--sm .tag-list__item {

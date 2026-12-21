@@ -10,7 +10,7 @@
 }
 
 .header--solid {
-  background: rgba(5, 11, 23, 0.78);
+  background: var(--header-bg);
   border-bottom-color: var(--line);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
   backdrop-filter: blur(14px) saturate(140%);
@@ -50,17 +50,66 @@
   }
 }
 
+/* ---------- Herramientas: modo claro/oscuro + menú ---------- */
+.header__tools {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.header__theme {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--text);
+  transition:
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+
+.header__theme:hover {
+  color: var(--orange-ink);
+  border-color: var(--brand-orange);
+}
+
+/* Celulares pequeños (≤ 380 px): todo entra en una línea */
+@media (max-width: 380px) {
+  .header__inner {
+    gap: 0.5rem;
+  }
+
+  .header__brand {
+    gap: 0.5rem;
+    min-width: 0;
+  }
+
+  .header__symbol {
+    width: 30px;
+    height: 30px;
+  }
+
+  .header__wordmark {
+    height: 17px;
+  }
+}
+
 /* ---------- Botón hamburguesa (móvil y tablet) ---------- */
 .header__toggle {
   position: relative;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--tint);
 }
 
 .header__toggle-bar {
@@ -100,7 +149,7 @@
   gap: 2rem;
   padding: 1.5rem var(--gutter) 2.5rem;
   overflow-y: auto;
-  background: rgba(5, 11, 23, 0.98);
+  background: var(--header-menu-bg);
   opacity: 0;
   visibility: hidden;
   transform: translateY(-10px);
@@ -141,7 +190,7 @@
 .header__link-index {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
-  color: var(--brand-orange);
+  color: var(--orange-ink);
 }
 
 .header__link:hover,

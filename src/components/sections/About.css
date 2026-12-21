@@ -18,7 +18,7 @@
 }
 
 .about__lead strong {
-  color: var(--brand-orange);
+  color: var(--orange-ink);
   font-weight: 600;
 }
 
@@ -67,7 +67,7 @@
   padding: 1.4rem;
   border: 1px solid var(--line);
   border-radius: var(--radius-lg);
-  background: linear-gradient(160deg, rgba(16, 34, 68, 0.7), rgba(8, 19, 39, 0.4));
+  background: var(--panel-grad);
   box-shadow: var(--shadow-card);
   transition:
     border-color var(--dur) var(--ease-out),

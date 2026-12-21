@@ -4,6 +4,7 @@ import { useActiveSection } from '../../hooks/useActiveSection.js';
 import { useScrolled } from '../../hooks/useScrolled.js';
 import { cx } from '../../utils/dom.js';
 import Button from '../ui/Button.jsx';
+import ThemeToggle from '../ui/ThemeToggle.jsx';
 import './Header.css';
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
@@ -44,14 +45,21 @@ export default function Header() {
         <a href="#inicio" className="header__brand" onClick={closeMenu} aria-label={`${SITE.name}, ir al inicio`}>
           <img
             className="header__symbol"
-            src="/logos/simbolo/simbolo-oscuro.svg"
+            src="/logos/v2/simbolo.svg"
             alt=""
             width="36"
             height="36"
           />
           <img
-            className="header__wordmark"
+            className="header__wordmark logo-dark-bg"
             src="/logos/luis-guillen/luis-guillen-texto-oscuro.svg"
+            alt=""
+            width="126"
+            height="20"
+          />
+          <img
+            className="header__wordmark logo-light-bg"
+            src="/logos/luis-guillen/luis-guillen-texto-claro.svg"
             alt=""
             width="126"
             height="20"
@@ -81,7 +89,9 @@ export default function Header() {
           </Button>
         </nav>
 
-        <button
+        <div className="header__tools">
+          <ThemeToggle className="header__theme" />
+          <button
           type="button"
           className="header__toggle"
           aria-expanded={menuOpen}
@@ -91,7 +101,8 @@ export default function Header() {
         >
           <span className="header__toggle-bar" />
           <span className="header__toggle-bar" />
-        </button>
+          </button>
+        </div>
       </div>
     </header>
   );

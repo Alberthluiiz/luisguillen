@@ -10,6 +10,17 @@
     />
     <meta name="author" content="Luis Guillén" />
     <meta name="theme-color" content="#050b17" />
+    <meta name="color-scheme" content="dark light" />
+    <!-- Tema claro/oscuro antes de pintar (sin parpadeo): elección guardada o, si no hay, la del sistema -->
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('tema'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        document.documentElement.dataset.theme = t;
+        if (t === 'light') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f7f9fc');
+      })();
+    </script>
     <link rel="canonical" href="https://luisguillen.netlify.app/" />
 
     <!-- Favicon (archivos originales de la marca) -->

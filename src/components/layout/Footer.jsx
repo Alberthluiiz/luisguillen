@@ -11,10 +11,19 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <img
-              src="/logos/luis-guillen/luis-guillen-vertical-oscuro.svg"
-              alt={`${SITE.name}, ${SITE.role}`}
-              width="186"
-              height="120"
+              className="logo-dark-bg"
+              src="/logos/v2/luis-guillen-oscuro.svg"
+              alt={`${SITE.name} · Digital Studio`}
+              width="248"
+              height="70"
+              decoding="async"
+            />
+            <img
+              className="logo-light-bg"
+              src="/logos/v2/luis-guillen-claro.svg"
+              alt={`${SITE.name} · Digital Studio`}
+              width="248"
+              height="70"
               decoding="async"
             />
             <p className="footer__tagline">
