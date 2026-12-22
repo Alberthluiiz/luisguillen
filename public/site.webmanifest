@@ -3,7 +3,7 @@
   "short_name": "Luis Guillén",
   "lang": "es",
   "start_url": "/",
-  "display": "standalone",
+  "display": "browser",
   "background_color": "#050b17",
   "theme_color": "#050b17",
   "icons": [
