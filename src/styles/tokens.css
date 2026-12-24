@@ -66,8 +66,8 @@
 }
 
 /* =========================================================
-   TEMAS: oscuro (por defecto) y claro
-   El tema va en <html data-theme="…"> (script de index.html + botón del encabezado).
+   TEMAS: oscuro (valores base) y claro (con el que siempre se abre)
+   El tema va en <html data-theme="…"> (claro en index.html; lo cambia el botón).
    Contrastes del tema claro sobre --bg: texto ≈ 18:1, muted ≈ 10:1, dim ≈ 7:1, acentos ≥ 4.5:1.
    ========================================================= */
 :root {

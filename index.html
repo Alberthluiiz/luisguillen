@@ -1,5 +1,6 @@
 <!doctype html>
-<html lang="es">
+<!-- Siempre se abre en claro, por enlace o QR; el botón cambia a oscuro solo durante la visita -->
+<html lang="es" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -10,17 +11,7 @@
     />
     <meta name="author" content="Luis Guillén" />
     <meta name="theme-color" content="#f7f9fc" />
-    <meta name="color-scheme" content="dark light" />
-    <!-- Tema antes de pintar (sin parpadeo): claro por defecto; oscuro solo si el visitante lo eligió -->
-    <script>
-      (function () {
-        var t = null;
-        try { t = localStorage.getItem('tema'); } catch (e) {}
-        if (t !== 'dark') t = 'light';
-        document.documentElement.dataset.theme = t;
-        if (t === 'dark') document.querySelector('meta[name="theme-color"]').setAttribute('content', '#050b17');
-      })();
-    </script>
+    <meta name="color-scheme" content="light" />
     <link rel="canonical" href="https://luisguillen.netlify.app/" />
 
     <!-- Favicon (archivos originales de la marca) -->
