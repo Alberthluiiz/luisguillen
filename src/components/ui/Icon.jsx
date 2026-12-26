@@ -3,6 +3,20 @@
  * Para agregar uno, añade una entrada con sus trazos (viewBox 24 × 24).
  */
 const STROKE_ICONS = {
+  whatsapp: (
+    <>
+      <path d="M3.5 20.5 4.8 16.4A8.6 8.6 0 1 1 8 19.5l-4.5 1Z" />
+      <path d="M9.2 8.3c-.4 3.4 3 6.9 6.5 6.6l.9-1.5-2.1-1.1-1 .9a4.6 4.6 0 0 1-2.6-2.6l.9-1-1.1-2.1-1.5.8Z" />
+    </>
+  ),
+  facebook: <path d="M14 21v-8h3l.5-3.5H14V7.4c0-1 .5-1.9 2-1.9h1.7V2.6S16.2 2.3 14.8 2.3C11.9 2.3 10.3 4 10.3 7v2.5H7V13h3.3v8" />,
+  instagram: (
+    <>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17 7v.01" />
+    </>
+  ),
   'arrow-right': <path d="M5 12h14M13 6l6 6-6 6" />,
   'arrow-down': <path d="M12 5v14M6 13l6 6 6-6" />,
   'arrow-up': <path d="M12 19V5M6 11l6-6 6 6" />,

@@ -1,6 +1,6 @@
 # Luis Guillén · Portafolio
 
-Portafolio profesional de **Luis Guillén** (**AlberthLuiiz**), Tecnólogo Superior en Desarrollo de Software.
+Portafolio profesional de **Luis Guillén** (**Alberth Luiiz**), Tecnólogo Superior en Desarrollo de Software.
 
 Hecho con **React 19 + Vite**, CSS propio con variables y sin librerías de interfaz.
 Publicado en Netlify: https://luisguillen.netlify.app/

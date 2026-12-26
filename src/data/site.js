@@ -4,7 +4,7 @@
  */
 export const SITE = {
   name: 'Luis Guillén',
-  brand: 'AlberthLuiiz',
+  brand: 'Alberth Luiiz',
   role: 'Desarrollador de Software',
   location: 'Quito, Ecuador',
   email: 'luisguillen290301@gmail.com',
@@ -36,6 +36,14 @@ export const STUDIO_URL = 'https://lg-digital-studio.netlify.app/';
 
 export const SOCIAL_LINKS = [
   {
+    id: 'whatsapp',
+    label: 'WhatsApp',
+    handle: '097 923 8796',
+    href: `https://wa.me/593979238796?text=${encodeURIComponent('Hola Alberth, vi su portafolio y me gustaría conversar.')}`,
+    icon: 'whatsapp',
+    external: true,
+  },
+  {
     id: 'github',
     label: 'GitHub',
     handle: '@Alberthluiiz',
@@ -50,6 +58,23 @@ export const SOCIAL_LINKS = [
     href: `mailto:${SITE.email}`,
     icon: 'mail',
     external: false,
+  },
+  // Perfiles personales de Luis (no la página de Facebook del estudio).
+  {
+    id: 'facebook',
+    label: 'Facebook',
+    handle: 'LuiizAlberthoO',
+    href: 'https://www.facebook.com/LuiizAlberthoO/',
+    icon: 'facebook',
+    external: true,
+  },
+  {
+    id: 'instagram',
+    label: 'Instagram',
+    handle: '@luiiz_alberth',
+    href: 'https://www.instagram.com/luiiz_alberth/',
+    icon: 'instagram',
+    external: true,
   },
   {
     id: 'studio',
